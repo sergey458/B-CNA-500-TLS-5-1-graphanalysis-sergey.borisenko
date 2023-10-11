@@ -1,10 +1,63 @@
 import sys
 
-def resilve_plots():
-    print("hello")
-    return 
+def friends_to_matrices(pathToFriends):
+    piLines = ""
 
-def main(fr, cr, n):
-    return
+    with open(pathToFriends) as piFile:
+       piLines = piFile.read()
+       piFile.close()
 
-main(sys.argv[2], sys.argv[3], sys.argv[4])
+    print(piLines)
+    #piFile.close()
+    return 0
+
+def plots_to_matrices(pathToPlots):
+    crFile = open(pathToPlots)
+    crLines = ""
+    #for i in range(crFile):
+    #    crLines += crFile[i]
+    #print(crLines)
+    return 0
+
+def error_handling_args(args):
+    if (len(args) != 5):
+        return 84
+    if (args[1] != "--links" and args[1] != "--plots"):
+        return 84
+
+    if (args[1] == "--links"):
+        try:
+            file = open(args[2])
+            file.close()
+        except FileNotFoundError:
+            return 84
+    
+    if (args[1] == "--plots"):
+        try:
+            file = open(args[2])
+            file.close()
+        except FileNotFoundError:
+            return 84
+        try:
+            file = open(args[3])
+            file.close()
+        except FileNotFoundError:
+            return 84
+        try:
+            int(args[4])
+        except ValueError:
+            return 84
+
+    return 0
+
+def main(args):
+    if (error_handling_args(args) == 84):
+        return 84
+    if (args[1] == "--links"):
+        friends_to_matrices(args[2])
+    if (args[1] == "--plots"):
+        friends_to_matrices(args[2])
+        plots_to_matrices(args[3])
+    return 0
+
+main(sys.argv)
