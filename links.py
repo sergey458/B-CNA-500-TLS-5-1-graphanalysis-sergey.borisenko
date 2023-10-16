@@ -7,8 +7,9 @@
 
 import utils
 import parsing
+import links_core as core
 
-def links(pathToLinks):
+def links(pathToLinks, friendA, friendB):
     """main function for links
 
     Args:
@@ -16,4 +17,4 @@ def links(pathToLinks):
     """
     links_list = parsing.parse_links(pathToLinks)
     utils.print_links(links_list)
-    # print(links_list)
+    core.check_if_obvious(friendA, friendB)
