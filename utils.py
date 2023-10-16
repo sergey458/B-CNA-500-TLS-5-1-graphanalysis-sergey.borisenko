@@ -13,3 +13,21 @@ def print_links(links_list):
     """
     for link in links_list:
         print(link[0] + "->" + link[1])
+
+def get_list_of_friends(links_list):
+    """get the list of friends
+
+    Args:
+        links_list (list): links list
+
+    Returns:
+        friends_list (list): friends list
+    """
+    friends_list = []
+    for link in links_list:
+        if (link[0] not in friends_list):
+            friends_list.append(link[0])
+        if (link[1] not in friends_list):
+            friends_list.append(link[1])
+    friends_list.sort()
+    return friends_list

@@ -9,6 +9,9 @@ import utils
 import parsing
 import links_core as core
 
+# TO DO
+# check if the two friends are in the list
+
 def links(pathToLinks, friendA, friendB):
     """main function for links
 
@@ -18,3 +21,4 @@ def links(pathToLinks, friendA, friendB):
     links_list = parsing.parse_links(pathToLinks)
     utils.print_links(links_list)
     core.check_if_obvious(friendA, friendB)
+    core.create_matrix(links_list)
