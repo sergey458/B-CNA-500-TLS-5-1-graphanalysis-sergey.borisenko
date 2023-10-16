@@ -6,6 +6,7 @@
 ##
 
 import utils
+from collections import defaultdict, deque
 
 def check_if_obvious(friendA, friendB):
     """check if the link is obvious
@@ -29,6 +30,41 @@ def check_if_linked(links_list, friendA, friendB):
         if (link[0] == friendA and link[1] == friendB):
             # print("Degree of separation between ", friendA, " and ", friendB, ": 1", sep="")
             return True
+        
+def distance_between_friends(relations, friendA, friendB):
+    """calculate the distance between two friends
+
+    Args:
+        relations (list): relations list
+        friendA (str): first friend
+        friendB (str): second friend
+
+    Returns:
+        int: distance
+    """
+    graph = {}
+
+    for relation in relations:
+        a, b = relation
+        if a not in graph:
+            graph[a] = []
+        if b not in graph:
+            graph[b] = []
+        graph[a].append(b)
+        graph[b].append(a)
+    queue = []
+    distance = {friendA: 0}
+    queue.append(friendA)
+    while queue:
+        ami = queue.pop(0)
+        for neighbourg in graph[ami]:
+            if neighbourg not in distance:
+                distance[neighbourg] = distance[ami] + 1
+                queue.append(neighbourg)
+    if friendB in distance:
+        return distance[friendB]
+    else:
+        return -1
 
 def create_matrix(links_list):
     """create a matrix
@@ -44,11 +80,5 @@ def create_matrix(links_list):
     size = len(links_list)
     for x in range(0, size + 1):
         for y in range(0, size +1):
-            if (x == y):
-                print("0", end="")
-            elif (check_if_linked(links_list, fiends_list[x], fiends_list[y]) or check_if_linked(links_list, fiends_list[y], fiends_list[x])):
-                print("1", end="")
-            else: 
-                print(".", end="") 
-            # print(links_list[x][0], links_list[y][1], end=" ")
+            print(distance_between_friends(links_list, fiends_list[x], fiends_list[y]), end="")
         print("")
