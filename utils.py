@@ -31,3 +31,13 @@ def get_list_of_friends(links_list):
             friends_list.append(link[1])
     friends_list.sort()
     return friends_list
+
+def display_result(friendA, friendB, distance):
+    """display the result
+
+    Args:
+        friendA (str): first friend
+        friendB (str): second friend
+        distance (int): distance
+    """
+    print("Degree of separation between ", friendA, " and ", friendB, ": ", distance, sep="")

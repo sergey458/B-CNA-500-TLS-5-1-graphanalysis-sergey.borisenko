@@ -19,6 +19,8 @@ def links(pathToLinks, friendA, friendB):
         path to the raw file
     """
     links_list = parsing.parse_links(pathToLinks)
-    utils.print_links(links_list)
-    core.check_if_obvious(friendA, friendB)
-    core.create_matrix(links_list)
+    # utils.print_links(links_list)
+    # core.check_if_obvious(friendA, friendB)
+    # core.create_matrix(links_list)
+    # print(core.distance_between_friends(links_list, friendA, friendB))
+    utils.display_result(friendA, friendB, core.distance_between_friends(links_list, friendA, friendB))
