@@ -9,6 +9,11 @@ import utils
 import parsing
 
 def links(pathToLinks):
+    """main function for links
+
+    Args:
+        path to the raw file
+    """
     links_list = parsing.parse_links(pathToLinks)
-    # utils.print_links(links_list)
-    print(links_list)
+    utils.print_links(links_list)
+    # print(links_list)

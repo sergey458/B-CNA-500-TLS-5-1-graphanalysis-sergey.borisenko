@@ -6,5 +6,10 @@
 ##
 
 def print_links(links_list):
+    """print the links
+
+    Args:
+        links_list (list): links list
+    """
     for link in links_list:
-        print(link[0] + " is friends with " + link[1])
+        print(link[0] + "->" + link[1])
