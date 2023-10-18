@@ -1,4 +1,5 @@
 import sys
+import links as ln
 
 def friends_to_matrices(pathToFriends):
     piLines = ""
@@ -8,8 +9,9 @@ def friends_to_matrices(pathToFriends):
        piFile.close()
 
     print(piLines)
-    #piFile.close()
     return 0
+
+
 
 def plots_to_matrices(pathToPlots):
     crFile = open(pathToPlots)
@@ -54,7 +56,7 @@ def main(args):
     if (error_handling_args(args) == 84):
         return 84
     if (args[1] == "--links"):
-        friends_to_matrices(args[2])
+        ln.links(args[2], args[3], args[4])
     if (args[1] == "--plots"):
         friends_to_matrices(args[2])
         plots_to_matrices(args[3])

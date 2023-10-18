@@ -1,0 +1,43 @@
+##
+## EPITECH PROJECT, 2023
+## B-CNA-500-TLS-5-1-graphanalysis-sergey.borisenko
+## File description:
+## utils
+##
+
+def print_links(links_list):
+    """print the links
+
+    Args:
+        links_list (list): links list
+    """
+    for link in links_list:
+        print(link[0] + "->" + link[1])
+
+def get_list_of_friends(links_list):
+    """get the list of friends
+
+    Args:
+        links_list (list): links list
+
+    Returns:
+        friends_list (list): friends list
+    """
+    friends_list = []
+    for link in links_list:
+        if (link[0] not in friends_list):
+            friends_list.append(link[0])
+        if (link[1] not in friends_list):
+            friends_list.append(link[1])
+    friends_list.sort()
+    return friends_list
+
+def display_result(friendA, friendB, distance):
+    """display the result
+
+    Args:
+        friendA (str): first friend
+        friendB (str): second friend
+        distance (int): distance
+    """
+    print("Degree of separation between ", friendA, " and ", friendB, ": ", distance, sep="")
