@@ -76,3 +76,20 @@ def print_matrix_plots(matrix):
         for col in row:
             print(col, end=" ")
         print("")
+
+def compare_two_list(lista, listb):
+    """compare two lists
+
+    Args:
+        lista (list): list a
+        listb (list): list b
+
+    Returns:
+        bool: True if the lists are the same
+    """
+    if (len(lista) != len(listb)):
+        return False
+    for i in range(len(lista)):
+        if (lista[i] != listb[i]):
+            return False
+    return True

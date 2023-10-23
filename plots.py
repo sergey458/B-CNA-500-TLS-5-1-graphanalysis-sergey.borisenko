@@ -18,25 +18,13 @@ def plots(friend_list, plot_list, distance_max):
     plot_list = parsing.parse_plots(plot_list)
     # print(names_list)
     # print(plot_list)
-    print("=======================================")
+    print("\nConspiracies:")
     conspiracy_graph = build_conspiracy_graph(plot_list)
-    print(conspiracy_graph)
-    print("=================CLOSE FRIENDS======================")
     closes_friends = find_close_friends(matrix, names_list)
-    print(closes_friends)
-    print("=================DIRECT ENEMIES======================")
     direct_enemies = find_direct_enemies(conspiracy_graph)
-    print(direct_enemies)
-    print("=================STOP DIRECT ENEMIES======================")
     result = stop_direct_enemies(conspiracy_graph, closes_friends, direct_enemies)
-    # print("=======================================")
-    # indirect_enemies = find_indirect_enemies(conspiracy_graph, closes_friends, direct_enemies)
-    # print(indirect_enemies)
-    # print("=======================================")
-    # result = stop_indirect_enemies(conspiracy_graph, closes_friends, indirect_enemies)
-    # print(result)
-    # print("=======================================")
-    # result = stop_enemies(conspiracy_graph, closes_friends, names_list)
+    print("\nResult:")
+    print(result)
 
 def build_conspiracy_graph(conspiracy_list):
     graph = {}
@@ -65,14 +53,23 @@ def find_direct_enemies(conspiracy_graph):
 
 def stop_direct_enemies(conspiracy_graph, close_friends, direct_enemies):
     dead_enemies = []
+    complots = []
     for enemy in direct_enemies:
         for friend in close_friends:
             if friend in conspiracy_graph[enemy]:
-                print(friend, "->", enemy)
+                complots.append([friend, enemy])
                 dead_enemies.append(enemy)
 
-    if dead_enemies.sort() == direct_enemies.sort():
-        return "La Couronne est en sécurité !"
+    complots.sort(key=lambda x: (len(x), x[0], x[1]))
+    for complot in complots:
+        print(f"{complot[0]} -> {complot[1]}")
+
+    dead_enemies.sort()
+    direct_enemies.sort()
+    if utils.compare_two_list(direct_enemies, dead_enemies):
+        return "The crown is safe !"
+    else:
+        return "There is only one way out: treason !"
 
 
 
@@ -89,8 +86,7 @@ def stop_direct_enemies(conspiracy_graph, close_friends, direct_enemies):
 
 
 
-
-
+# TO FIX
 
 
 def stop_indirect_enemies(conspiracy_graph, close_friends, queen_name):
