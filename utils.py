@@ -41,3 +41,15 @@ def display_result(friendA, friendB, distance):
         distance (int): distance
     """
     print("Degree of separation between ", friendA, " and ", friendB, ": ", distance, sep="")
+
+def display_plots(names_list):
+    """display the plots
+
+    Args:
+        names_list (list): names list
+    """
+    print("Names:")
+    for name in names_list:
+        print(name)
+    print("")
+    print("Relationships:")

@@ -1,0 +1,14 @@
+##
+## EPITECH PROJECT, 2023
+## B-CNA-500-TLS-5-1-graphanalysis-sergey.borisenko
+## File description:
+## plots
+##
+
+import utils
+import parsing
+
+def plots(friend_list):
+    friend_list = parsing.parse_friends(friend_list)
+    names_list = utils.get_list_of_friends(friend_list)
+    utils.display_plots(names_list)
