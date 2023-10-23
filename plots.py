@@ -24,12 +24,11 @@ def plots(friend_list, plot_list, distance_max):
     print("=================CLOSE FRIENDS======================")
     closes_friends = find_close_friends(matrix, names_list)
     print(closes_friends)
-    # print("=======================================")
-    # direct_enemies = find_direct_enemies(conspiracy_graph, closes_friends)
-    # print(direct_enemies)
-    # print("=======================================")
-    # result = stop_direct_enemies(conspiracy_graph, closes_friends)
-    # print(result)
+    print("=================DIRECT ENEMIES======================")
+    direct_enemies = find_direct_enemies(conspiracy_graph)
+    print(direct_enemies)
+    print("=================STOP DIRECT ENEMIES======================")
+    result = stop_direct_enemies(conspiracy_graph, closes_friends, direct_enemies)
     # print("=======================================")
     # indirect_enemies = find_indirect_enemies(conspiracy_graph, closes_friends, direct_enemies)
     # print(indirect_enemies)
@@ -51,16 +50,6 @@ def build_conspiracy_graph(conspiracy_list):
     return graph
 
 def find_close_friends(matrix, friend_list):
-    # close_friends = set()
-
-    # queen_position = friend_list.index('Cersei Lannister')
-    # for friend in friend_list:
-    #     if friend in conspiracy_graph:
-    #         friend_position = friend_list.index(friend)
-    #         proximity = abs(friend_position - queen_position)
-    #         if proximity <= int(n):
-    #             close_friends.add(friend)
-    # return close_friends
     close_friends = []
     queen_position = friend_list.index('Cersei Lannister')
     for raw in matrix:
@@ -68,27 +57,40 @@ def find_close_friends(matrix, friend_list):
             close_friends.append(friend_list[matrix.index(raw)])
     return close_friends
 
-def find_direct_enemies(conspiracy_graph, close_friends):
+def find_direct_enemies(conspiracy_graph):
     direct_enemies = []
 
-    for target, conspirators in conspiracy_graph.items():
-        for conspirator in conspirators:
-            if conspirator not in close_friends:
-                direct_enemies.append(target)
+    direct_enemies = conspiracy_graph['Cersei Lannister']
     return direct_enemies
 
-def stop_direct_enemies(conspiracy_graph, close_friends):
-    chains_of_treason = []
+def stop_direct_enemies(conspiracy_graph, close_friends, direct_enemies):
+    dead_enemies = []
+    for enemy in direct_enemies:
+        for friend in close_friends:
+            if friend in conspiracy_graph[enemy]:
+                print(friend, "->", enemy)
+                dead_enemies.append(enemy)
 
-    for friend in close_friends:
-        if friend in conspiracy_graph:
-            for enemy in conspiracy_graph[friend]:
-                chain = [friend, enemy, 'Reine']
-                chains_of_treason.append(chain)
-    chains_of_treason.sort(key=lambda x: (len(x), x[0], x[1]))
-    for chain in chains_of_treason:
-        print(f"{chain[0]} -> {chain[1]} -> {chain[2]}")
-    return "La Couronne est en sécurité !"
+    if dead_enemies.sort() == direct_enemies.sort():
+        return "La Couronne est en sécurité !"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 def stop_indirect_enemies(conspiracy_graph, close_friends, queen_name):
