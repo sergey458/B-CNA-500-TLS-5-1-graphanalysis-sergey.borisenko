@@ -76,9 +76,9 @@ def create_matrix(links_list):
         matrix (list): matrix
     """
     fiends_list = utils.get_list_of_friends(links_list)
-    print(fiends_list)
-    size = len(links_list)
-    for x in range(0, size + 1):
-        for y in range(0, size +1):
-            print(distance_between_friends(links_list, fiends_list[x], fiends_list[y]), end="")
-        print("")
+    size = len(fiends_list)
+    matrix = [[0 for x in range(size)] for y in range(size)]
+    for x in range(0, size):
+        for y in range(0, size):
+            matrix[x][y] = distance_between_friends(links_list, fiends_list[x], fiends_list[y])
+    return matrix
