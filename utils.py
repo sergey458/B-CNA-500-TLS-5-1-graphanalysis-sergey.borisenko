@@ -65,7 +65,7 @@ def print_matrix(matrix):
             print(col, end=" ")
         print("")
 
-def print_matrix_plots(matrix, max_distance):
+def print_matrix_plots(matrix):
     """print the matrix
 
     Args:
@@ -74,7 +74,5 @@ def print_matrix_plots(matrix, max_distance):
     """
     for row in matrix:
         for col in row:
-            if (int(col) > int(max_distance)):
-                col = "0"
             print(col, end=" ")
         print("")

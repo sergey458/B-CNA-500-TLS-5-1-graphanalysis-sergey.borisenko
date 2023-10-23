@@ -66,11 +66,12 @@ def distance_between_friends(relations, friendA, friendB):
     else:
         return -1
 
-def create_matrix(links_list):
+def create_matrix(links_list, distance_max):
     """create a matrix
 
     Args:
         links_list (list): links list
+        distance_max (int): max distance
 
     Returns:
         matrix (list): matrix
@@ -80,5 +81,8 @@ def create_matrix(links_list):
     matrix = [[0 for x in range(size)] for y in range(size)]
     for x in range(0, size):
         for y in range(0, size):
-            matrix[x][y] = distance_between_friends(links_list, fiends_list[x], fiends_list[y])
+            temp = distance_between_friends(links_list, fiends_list[x], fiends_list[y])
+            if (temp > int(distance_max)):
+                temp = 0
+            matrix[x][y] = temp
     return matrix
