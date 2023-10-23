@@ -52,3 +52,20 @@ def remove_back_to_line(links_list):
     for link in links_list:
         link[1] = link[1].replace('\n', '')
     return links_list
+
+def parse_plots(pathToPlots):
+    """take the raw file and make the plots list
+
+    Args:
+        path to the raw file
+
+    Returns:
+        the plots list
+    """
+    file = open(pathToPlots)
+    lines = file.readlines()
+    file.close()
+    plots_list = []
+    for line in lines:
+        plots_list.append(line.split(' is plotting against '))
+    return remove_back_to_line(plots_list)

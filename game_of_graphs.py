@@ -1,5 +1,6 @@
 import sys
 import links as ln
+import plots as pl
 
 def friends_to_matrices(pathToFriends):
     piLines = ""
@@ -58,8 +59,9 @@ def main(args):
     if (args[1] == "--links"):
         ln.links(args[2], args[3], args[4])
     if (args[1] == "--plots"):
-        friends_to_matrices(args[2])
-        plots_to_matrices(args[3])
+        # friends_to_matrices(args[2])
+        # plots_to_matrices(args[3])
+        pl.plots(args[2], args[3], args[4])
     return 0
 
 main(sys.argv)

@@ -41,3 +41,55 @@ def display_result(friendA, friendB, distance):
         distance (int): distance
     """
     print("Degree of separation between ", friendA, " and ", friendB, ": ", distance, sep="")
+
+def display_plots(names_list):
+    """display the plots
+
+    Args:
+        names_list (list): names list
+    """
+    print("Names:")
+    for name in names_list:
+        print(name)
+    print("")
+    print("Relationships:")
+
+def print_matrix(matrix):
+    """print the matrix
+
+    Args:
+        matrix (list): matrix
+    """
+    for row in matrix:
+        for col in row:
+            print(col, end=" ")
+        print("")
+
+def print_matrix_plots(matrix):
+    """print the matrix
+
+    Args:
+        matrix (list): matrix
+        max_distance (int): max distance
+    """
+    for row in matrix:
+        for col in row:
+            print(col, end=" ")
+        print("")
+
+def compare_two_list(lista, listb):
+    """compare two lists
+
+    Args:
+        lista (list): list a
+        listb (list): list b
+
+    Returns:
+        bool: True if the lists are the same
+    """
+    if (len(lista) != len(listb)):
+        return False
+    for i in range(len(lista)):
+        if (lista[i] != listb[i]):
+            return False
+    return True
