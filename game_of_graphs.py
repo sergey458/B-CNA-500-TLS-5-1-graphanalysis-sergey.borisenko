@@ -2,6 +2,8 @@ import sys
 import links as ln
 import plots as pl
 
+import error_handling
+
 def friends_to_matrices(pathToFriends):
     piLines = ""
 
@@ -34,6 +36,11 @@ def error_handling_args(args):
             file.close()
         except FileNotFoundError:
             return 84
+        try:
+            if (error_handling.check_if_file_correctly_formated(args[2]) == False):
+                return 84
+        except:
+            return 84
     
     if (args[1] == "--plots"):
         try:
@@ -49,6 +56,11 @@ def error_handling_args(args):
         try:
             int(args[4])
         except ValueError:
+            return 84
+        try:
+            if (error_handling.check_if_file_correctly_formated(args[2]) == False):
+                return 84
+        except:
             return 84
 
     return 0
