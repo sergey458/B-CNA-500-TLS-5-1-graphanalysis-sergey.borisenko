@@ -73,8 +73,14 @@ def print_matrix_plots(matrix):
         max_distance (int): max distance
     """
     for row in matrix:
+        i = len(row)
+        i2 = 0
         for col in row:
-            print(col, end=" ")
+            if i2 == i - 1:
+                print(col, end="")
+            else:
+                print(col, end=" ")
+            i2 += 1
         print("")
 
 def compare_two_list(lista, listb):
