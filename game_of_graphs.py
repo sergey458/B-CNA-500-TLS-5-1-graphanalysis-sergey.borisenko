@@ -67,4 +67,4 @@ def main(args):
         return 84
     return 0
 
-main(sys.argv)
+sys.exit(main(sys.argv))
