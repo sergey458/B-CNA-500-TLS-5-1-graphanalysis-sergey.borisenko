@@ -4,6 +4,19 @@ import plots as pl
 
 import error_handling
 
+def print_halp(args):
+    if (len(args) == 2 and args[1] == "--help"):
+        print("USAGE")
+        print("\t./game_of_graphs [--links fr p1 p2 | --plots fr cr n]")
+        print("")
+        print("DESCRIPTION")
+        print("\tfr\tfile containing friendship relations between people")
+        print("\tpi\tname of someone in the friendships file")
+        print("\tcr\tfile containing conspiracies intentions")
+        print("\tn\tmaximum length of friendship paths")
+        return 0
+    return 84
+
 def error_handling_args(args):
     if (len(args) != 5):
         return 84
@@ -52,6 +65,8 @@ def error_handling_args(args):
 
 def main(args):
     try :
+        if (print_halp(args) == 0):
+            return 0
         if (error_handling_args(args) == 84):
             return 84
         if (args[1] == "--links"):
