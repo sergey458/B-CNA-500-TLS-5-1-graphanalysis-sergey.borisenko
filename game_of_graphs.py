@@ -62,6 +62,11 @@ def error_handling_args(args):
                 return 84
         except:
             return 84
+        try:
+            if (error_handling.check_if_file_correctly_formated2(args[3]) == False):
+                return 84
+        except:
+            return 84
 
     return 0
 
