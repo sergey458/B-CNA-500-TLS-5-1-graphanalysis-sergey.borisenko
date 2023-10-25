@@ -54,19 +54,70 @@ def find_direct_enemies(conspiracy_graph):
 def stop_direct_enemies(conspiracy_graph, close_friends, direct_enemies):
     dead_enemies = []
     complots = []
-    for enemy in direct_enemies:
-        for friend in close_friends:
-            if friend in conspiracy_graph[enemy]:
-                complots.append([friend, enemy])
-                dead_enemies.append(enemy)
+    _direct_enemies = direct_enemies.copy()
 
-    complots.sort(key=lambda x: (len(x), x[0], x[1]))
-    for complot in complots:
-        print(f"{complot[0]} -> {complot[1]}")
+    _close_friends = list(set(close_friends))  # temporaire car doublons présents
+
+
+    for enemy in direct_enemies:
+        for conspiracy in conspiracy_graph.items():
+            if (enemy == conspiracy[0]):
+                for conspirator in conspiracy[1]:
+                    for friend in close_friends:
+                        if (friend == conspirator):
+                            complots.append([friend, enemy])
+                            dead_enemies.append(enemy)
+                            _direct_enemies.remove(enemy)
+                            break
+                break
+
+
+    for friend in close_friends:
+        for complot in complots:
+            if (friend == complot[0]):
+                print(complot[0], "->", complot[1])
+                break
+    complots.clear()
+            
+
+    if (len(_direct_enemies) != 0):
+        for enemy in _direct_enemies: # 3 ennemies
+            for conspiracy in conspiracy_graph.items():
+                if (enemy == conspiracy[0]):
+                    for conspirator in conspiracy[1]: # les gens qui complotent contre les ennemies de la reinne [a, b, c]
+                        for conspiracy2 in conspiracy_graph.items():
+                            if (conspirator == conspiracy2[0]):
+                                complots.append([conspirator, enemy])
+                                dead_enemies.append(enemy)
+                                for conspirator2 in conspiracy2[1]: # les gens qui complotent contre les gens qui complotent contre les ennemies de la reinne
+                                    for conspiracy3 in conspiracy_graph.items():
+                                        if (conspirator2 == conspiracy3[0]):
+                                            for conspirator3 in conspiracy3[1]:
+                                                for friend in close_friends:
+                                                    if (friend == conspirator3):
+                                                        complots.append([friend, conspirator2, conspirator, enemy])
+                                                        dead_enemies.append(conspirator3)
+                                                        _direct_enemies.remove(enemy)
+                                                        break
+                                            break
+                                break
+                    break
+
+
+    for friend in _close_friends:
+        for complot in complots:
+            if (friend == complot[0]):
+                print(complot[0], "->", complot[1], "->", complot[2], "->", complot[3])
+                break
+
+
+    if (len(_direct_enemies) != 0):
+        for enemy in _direct_enemies:
+            print("No conspiracy possible against", enemy)
 
     dead_enemies.sort()
     direct_enemies.sort()
-    if utils.compare_two_list(direct_enemies, dead_enemies):
+    if len(_direct_enemies) == 0:
         return "The crown is safe !"
     else:
         return "There is only one way out: treason !"
