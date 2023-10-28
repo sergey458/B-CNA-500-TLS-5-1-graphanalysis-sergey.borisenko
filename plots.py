@@ -118,7 +118,7 @@ def stop_direct_enemies(conspiracy_graph, close_friends, direct_enemies):
     dead_enemies.sort()
     direct_enemies.sort()
     if len(_direct_enemies) == 0:
-        return "The crown is safe !"
+        return "The Crown is safe !"
     else:
         return "There is only one way out: treason !"
 
